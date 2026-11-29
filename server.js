@@ -122,7 +122,8 @@ app.get('/api/public/:token', async (req, res) => {
     if (!q.rowCount) return res.status(404).json({ error: 'Proposal link not found.' });
     const history = await pool.query(`SELECT version_number, snapshot - 'share_token' AS snapshot, change_note, created_at
       FROM proposal_versions WHERE proposal_id=$1 ORDER BY version_number DESC`, [q.rows[0].id]);
-    res.json({ ...clientProposal(q.rows[0]), versions: history.rows });
+    const activity = await pool.query('SELECT action, comment, created_at FROM proposal_activity WHERE proposal_id=$1 ORDER BY created_at DESC', [q.rows[0].id]);
+    res.json({ ...clientProposal(q.rows[0]), versions: history.rows, activity: activity.rows });
   } catch (e) { console.error('Load shared proposal:', e); res.status(503).json({ error: 'Could not load proposal.' }); }
 });
 
