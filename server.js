@@ -27,7 +27,9 @@ function adminProposal(row) {
 function clientProposal(row) {
   return { title: row.title, client_name: row.client_name, overview: row.overview,
     amount: Number(row.amount), currency: row.currency, timeline: row.timeline,
-    deliverables: row.deliverables || [], status: row.status, updated_at: row.updated_at };
+    deliverables: row.deliverables || [], status: row.status, updated_at: row.updated_at,
+    latest_action: row.latest_action || null, latest_comment: row.latest_comment || '',
+    latest_response_at: row.latest_response_at || null };
 }
 function validateProposal(b) {
   if (!b || typeof b.title !== 'string' || !b.title.trim()) return 'A proposal title is required.';
@@ -91,7 +93,11 @@ app.delete('/api/proposals/:id', async (req, res) => {
 
 app.get('/api/public/:token', async (req, res) => {
   try {
-    const q = await pool.query('SELECT * FROM proposals WHERE share_token=$1', [req.params.token]);
+    const q = await pool.query(`SELECT p.*,
+      (SELECT action FROM proposal_activity WHERE proposal_id=p.id ORDER BY created_at DESC LIMIT 1) AS latest_action,
+      (SELECT comment FROM proposal_activity WHERE proposal_id=p.id ORDER BY created_at DESC LIMIT 1) AS latest_comment,
+      (SELECT created_at FROM proposal_activity WHERE proposal_id=p.id ORDER BY created_at DESC LIMIT 1) AS latest_response_at
+      FROM proposals p WHERE p.share_token=$1`, [req.params.token]);
     if (!q.rowCount) return res.status(404).json({ error: 'Proposal link not found.' });
     res.json(clientProposal(q.rows[0]));
   } catch (e) { console.error('Load shared proposal:', e); res.status(503).json({ error: 'Could not load proposal.' }); }
@@ -112,7 +118,9 @@ app.post('/api/public/:token/decision', async (req, res) => {
     await client.query('UPDATE proposals SET status=$1, updated_at=NOW() WHERE id=$2', [nextStatus, q.rows[0].id]);
     await client.query('INSERT INTO proposal_activity (proposal_id, action, comment) VALUES ($1,$2,$3)', [q.rows[0].id, action, comment]);
     await client.query('COMMIT');
-    res.json({ ok: true, status: nextStatus });
+    const response = await client.query('SELECT updated_at FROM proposals WHERE id=$1', [q.rows[0].id]);
+    const activity = await client.query('SELECT created_at FROM proposal_activity WHERE proposal_id=$1 ORDER BY created_at DESC LIMIT 1', [q.rows[0].id]);
+    res.json({ ok: true, status: nextStatus, updated_at: response.rows[0].updated_at, response_at: activity.rows[0].created_at });
   } catch (e) {
     if (client) await client.query('ROLLBACK').catch(() => {});
     console.error('Save client decision:', e);
