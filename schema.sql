@@ -26,6 +26,7 @@ CREATE INDEX IF NOT EXISTS proposal_activity_proposal_id_idx ON proposal_activit
 -- Proposal expiry and immutable version history.
 ALTER TABLE proposals ADD COLUMN IF NOT EXISTS valid_until DATE;
 ALTER TABLE proposals ADD COLUMN IF NOT EXISTS version_number INTEGER NOT NULL DEFAULT 1;
+UPDATE proposals SET valid_until = CURRENT_DATE + 14 WHERE valid_until IS NULL;
 CREATE TABLE IF NOT EXISTS proposal_versions (
   id BIGSERIAL PRIMARY KEY,
   proposal_id BIGINT NOT NULL REFERENCES proposals(id) ON DELETE CASCADE,
