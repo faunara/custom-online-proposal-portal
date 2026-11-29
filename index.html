@@ -137,9 +137,9 @@ tbody tr:hover{background:#ffffff08}
 
 
 /* Original VAJRA opening photograph — do not recreate or alter the source image */
-#vajraOpening{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#111}
+#vajraOpening{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;background:#000;padding:clamp(12px,3vw,32px)}
 #vajraOpening[hidden]{display:none}
-#vajraOpening .original-opening-photo{display:block;width:100%;height:100%;object-fit:contain;background:#111}
+#vajraOpening .hero-brand-image{display:block;width:100%;max-width:56rem;height:auto;object-fit:contain;margin:0 auto}
 #vajraOpening .opening-enter{position:absolute;left:50%;bottom:clamp(18px,5vh,48px);transform:translateX(-50%);border:1px solid #bfc5cc;background:rgba(24,28,33,.82);color:#fff;border-radius:6px;padding:12px 24px;font-weight:650;letter-spacing:.08em}
 #vajraOpening .opening-enter:hover{background:#343b43}
 @media(prefers-reduced-motion:reduce){#vajraOpening *{transition:none!important}}
@@ -150,7 +150,7 @@ tbody tr:hover{background:#ffffff08}
 <body>
 
 <section id="vajraOpening" aria-label="VAJRA opening photograph">
- <img class="original-opening-photo" src="/images/vajra-opening-original.jpg" alt="Original VAJRA opening photograph" onerror="document.getElementById('vajraOpening').hidden=true">
+ <img class="hero-brand-image" src="https://i.ibb.co/8LtyrqtW/Whats-App-Image-2026-11-24-at-3-19-29-PM.jpg" alt="Vajra Cybertech - Secure, Analyse, Innovate">
  <button class="opening-enter" id="enterVajra" type="button">Enter workspace</button>
 </section>
 
