@@ -3,197 +3,1202 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#07111f" />
-<title>Vajra</title>
+<meta name="theme-color" content="#030508" />
+<title>Vajra Cybertech — Empowering Digital Defense</title>
+<meta name="description" content="Vajra Cybertech delivers VAPT, secure Web Development, Cybersecurity Consulting, and Application Security. Secure, Analyse, Innovate." />
+<meta property="og:title" content="Vajra Cybertech — Empowering Digital Defense" />
+<meta property="og:description" content="Vajra Cybertech delivers VAPT, secure Web Development, Cybersecurity Consulting, and Application Security." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-:root{--navy:#07111f;--blue:#155eef;--cyan:#36c5f0;--ink:#14213d;--muted:#6d7890;--line:#e6ebf3;--bg:#f5f7fb;--white:#fff;--green:#0b9b75;--shadow:0 16px 45px rgba(19,43,91,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{background:linear-gradient(165deg,#07183f,#0b2b68 72%,#0a3974);color:#fff;padding:27px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 35px;font-weight:750;letter-spacing:.2px;font-size:19px}.brand-mark{height:34px;width:34px;border-radius:11px;background:linear-gradient(135deg,#3dd2f4,#2873ed);display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 7px 20px #2d9ef477}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#9aafd4;padding:0 12px;margin:13px 0 10px}.nav button{width:100%;border:0;background:transparent;color:#c5d2eb;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0;display:flex;align-items:center;gap:12px;font-size:13px}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #ffffff20;padding:18px 8px 0;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#d8e9ff;color:#164b9c;display:grid;place-items:center;font-weight:800;font-size:12px}.side-bottom small{display:block;color:#9fb2d6;font-size:11px}.main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px}.crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:14px}.circle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#52617c}.content{max-width:1450px;margin:auto;padding:38px 42px 60px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}.eyebrow{font-size:11px;color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:1.5px}.welcome h1{font-size:29px;line-height:1.2;margin:7px 0;color:#10234c;letter-spacing:-.8px}.sub{color:var(--muted);margin:0;font-size:13px}.btn{border:0;border-radius:9px;padding:11px 17px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.primary{background:linear-gradient(110deg,#155eef,#347ef4);color:white;box-shadow:0 8px 18px #155eef30}.primary:hover{filter:brightness(1.06)}.secondary{background:#fff;border:1px solid var(--line);color:#33415f}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 20px;box-shadow:0 3px 12px #1c37600a}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{height:32px;width:32px;border-radius:10px;background:#edf4ff;color:#2163d8;display:grid;place-items:center}.stat strong{display:block;font-size:27px;letter-spacing:-.7px;margin:10px 0 3px;color:#12264e}.trend{font-size:11px;color:var(--green)}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 12px #1c37600a}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:21px 23px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:15px;margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:3px 0 0}.filters{display:flex;gap:9px}.filters input,.filters select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:#52617c;background:#fff;font-size:12px;outline:none}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;padding:13px 22px;color:#8993a7;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;background:#fbfcfe}td{padding:16px 22px;border-top:1px solid #eff2f7;font-size:12px;color:#43516b}td strong{display:block;color:#17294d;font-size:13px}td small{color:#8a94a8;font-size:11px}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}.status:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.sent{background:#edf4ff;color:#2864c8}.draft{background:#f1f2f5;color:#737e91}.approved{background:#e7f8f1;color:#07835e}.review{background:#fff5e6;color:#b87512}.row-actions{border:0;background:transparent;color:#71809a;font-size:17px}.empty{padding:40px;text-align:center;color:var(--muted)}.page{display:none}.page.active{display:block}.form-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:20px}.form-card{padding:23px}.form-card h2{font-size:16px;margin:0 0 4px}.form-card .hint{font-size:12px;color:var(--muted);margin:0 0 22px}.field{margin-bottom:16px}.field label{display:block;font-size:11px;font-weight:700;color:#4b5871;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe5ef;border-radius:8px;padding:11px 12px;outline:none;color:#1b2d50;background:#fff;font-size:13px}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#6b9cf7;box-shadow:0 0 0 3px #155eef12}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{background:linear-gradient(145deg,#081d4c,#103c85);padding:24px;border-radius:14px;color:white;min-height:460px;position:relative;overflow:hidden}.preview:after{content:'';position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:40px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.preview .eyebrow{color:#68d8f6}.preview h2{font-size:28px;line-height:1.18;max-width:320px;margin:15px 0}.preview p{color:#c2d2f1;font-size:12px;max-width:300px}.preview-meta{position:absolute;bottom:25px;left:24px;font-size:11px;color:#bdd0ef}.preview-price{font-size:22px;font-weight:800;margin-top:28px}.preview-line{height:1px;background:#ffffff30;margin:18px 0}.client-shell{max-width:850px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.client-hero{padding:50px;background:linear-gradient(120deg,#07111f,#1455a8);color:#fff}.client-hero .eyebrow{color:#67d6f4}.client-hero h2{font-size:34px;max-width:560px;line-height:1.15;margin:14px 0}.client-hero p{color:#d3e1f8}.client-body{padding:34px 50px}.client-body h3{font-size:16px}.client-body p{color:#68758c;font-size:13px}.client-actions{display:flex;gap:10px;margin-top:25px}.toast{position:fixed;right:24px;bottom:24px;background:#102b5d;color:white;padding:13px 18px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.mobile-menu{display:none}
-@media(max-width:1000px){.app{grid-template-columns:215px 1fr}.content{padding:30px 25px}.topbar{padding:0 25px}.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.preview{min-height:360px}}
-@media(max-width:700px){.app{display:block}.sidebar{display:none}.topbar{height:62px;padding:0 17px}.mobile-menu{display:inline-block}.content{padding:25px 16px 45px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:25px}.stats{gap:10px}.stat{padding:14px}.stat strong{font-size:23px}.panel-head{align-items:flex-start;gap:12px;flex-direction:column}.filters{width:100%}.filters input{flex:1;min-width:0}.form-card{padding:17px}.two{grid-template-columns:1fr}.client-hero{padding:32px 25px}.client-hero h2{font-size:27px}.client-body{padding:25px}.client-actions{flex-wrap:wrap}}
-.auth-overlay{position:fixed;inset:0;background:#06132dcc;display:none;place-items:center;z-index:100;padding:20px}.auth-overlay.show{display:grid}.auth-card{width:min(420px,100%);background:#fff;border-radius:16px;padding:30px;box-shadow:0 25px 80px #06183d55}.auth-card h2{margin:0 0 6px;color:#10234c}.auth-card p{font-size:13px;color:#6d7890}.auth-card input{width:100%;padding:12px;border:1px solid #dfe5ef;border-radius:8px;margin-bottom:12px}.share-result{display:none;margin-top:15px;padding:12px;border-radius:9px;background:#edf4ff;font-size:12px;overflow-wrap:anywhere}
-/* Sentinel cybersecurity visual system */
-:root{--navy:#07111f;--blue:#a3ff12;--cyan:#20d5e8;--ink:#e7eef8;--muted:#91a3b8;--line:#223247;--bg:#081321;--white:#101f30;--green:#a3ff12;--shadow:0 18px 55px rgba(0,0,0,.28)}
-body{background:radial-gradient(ellipse at 80% -10%,#17334a 0,transparent 38%),#081321;color:#e7eef8}
-.sidebar{background:linear-gradient(165deg,#050c16,#0b1b2c 70%,#102b3c);border-right:1px solid #26394c}
-.brand{color:#f3f8ff;letter-spacing:1.2px;text-transform:uppercase;font-size:16px}
-.brand-mark{border-radius:9px;background:linear-gradient(135deg,#a3ff12,#20d5e8);color:#07111f;box-shadow:0 0 25px #a3ff1244}
-.nav-label{color:#718aa3}.nav button{color:#a9bacb}.nav button.active,.nav button:hover{background:#a3ff1218;color:#caff7a;box-shadow:inset 2px 0 #a3ff12}
-.side-bottom{border-color:#26394c}.avatar{background:#17394b;color:#a3ff12}.side-bottom small{color:#8ba1b7}
-.topbar{background:#0c1a2a;border-color:#26394c}.crumb{color:#91a3b8}.crumb b{color:#f3f8ff}.circle{background:#102338;border-color:#2a4057;color:#b6c8d9}
-.content{max-width:1500px}.eyebrow{color:#a3ff12;letter-spacing:1.8px}.welcome h1{color:#f3f8ff}.sub{color:#91a3b8}
-.btn{border-radius:7px;letter-spacing:.15px}.primary{background:linear-gradient(110deg,#a3ff12,#70dc38);color:#07111f;box-shadow:0 7px 22px #a3ff122b}.primary:hover{filter:brightness(1.08)}
-.secondary{background:#122338;border:1px solid #30465d;color:#d4e0ed}.secondary:hover{border-color:#a3ff12;color:#caff7a}
-.stat,.panel{background:linear-gradient(145deg,#102033,#0d1a2a);border-color:#26394c;box-shadow:0 8px 26px #00000020}
-.stat-top{color:#91a3b8}.stat-icon{background:#1c3544;color:#a3ff12}.stat strong{color:#f3f8ff}.trend{color:#a3ff12}
-.panel-head{border-color:#26394c}.panel-head h2,.form-card h2{color:#eff6ff}.panel-head p,.form-card .hint{color:#8ea2b8}
-.filters input,.filters select,.field input,.field textarea,.field select{background:#0a1726;border-color:#30445a;color:#e6eef7}
-.field label{color:#b6c6d6}.field input:focus,.field textarea:focus{border-color:#a3ff12;box-shadow:0 0 0 3px #a3ff1217}
-th{background:#0b1827;color:#8198af}td{border-color:#203247;color:#b6c6d6}td strong{color:#f2f7fc}td small{color:#8198af}
-.sent{background:#123044;color:#55dff0}.draft{background:#263243;color:#b0bdcb}.approved{background:#1b3829;color:#a3ff12}.review{background:#3b3020;color:#ffc66e}
-.preview{background:radial-gradient(circle at 90% 10%,#21485a 0,transparent 36%),linear-gradient(145deg,#07111f,#102b3d);border:1px solid #31516a;box-shadow:0 18px 45px #0005}
-.preview .eyebrow,.client-hero .eyebrow{color:#a3ff12}.preview p,.preview-meta{color:#b6c8d8}.preview-line{background:#355168}
-.client-shell{background:#0e1d2e;border-color:#2b4055}.client-hero{background:radial-gradient(circle at 90% 10%,#21485a 0,transparent 38%),linear-gradient(120deg,#07111f,#12364a)}
-.client-hero p{color:#c2d2df}.client-body p{color:#a8b8c9}.client-body h3{color:#f0f6fc}
-.client-body ul{color:#b6c6d6!important}.client-body [style*="border-top"]{border-color:#2a4055!important}
-.toast{background:#d7ff9a;color:#0a1720}.share-result{background:#142a3d;color:#dce9f5}.share-result a{color:#a3ff12}
-.auth-card{background:#102033;color:#edf5fc}.auth-card h2{color:#f3f8ff}.auth-card p{color:#a8b8c9}
-@media(max-width:700px){.topbar{background:#0c1a2a}.sidebar{border:0}}
-
-/* Horizontal top navigation inspired by the supplied reference */
-.app{display:block;min-height:100vh}.sidebar{display:none}
-.topbar{height:82px;padding:0 clamp(18px,4vw,64px);gap:28px;justify-content:space-between;background:#0b1928;border-bottom:1px solid #26394c}
-.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;padding:0;color:#f4f8fc;font-weight:750;letter-spacing:.2px;font-size:20px}
-.brand-mark{height:36px;width:36px;border-radius:11px;background:linear-gradient(135deg,#a3ff12,#20d5e8);display:grid;place-items:center;font-weight:900;color:#07111f;box-shadow:0 7px 20px #20d5e844}
-.top-nav{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.2vw,18px);flex:1;min-width:0}
-.top-nav button{width:auto;white-space:nowrap;border:0;background:transparent;color:#b7c6d6;text-align:center;padding:12px 13px;border-radius:8px;margin:0;display:flex;align-items:center;gap:8px;font-size:13px}
-.top-nav button.active,.top-nav button:hover{background:#a3ff1218;color:#caff7a;box-shadow:inset 0 -2px #a3ff12}.top-nav .ico{width:auto;font-size:15px}
-.top-actions{flex:0 0 auto;gap:12px}.saved-indicator{font-size:11px;color:#9eb0c2;white-space:nowrap}.top-actions .avatar{background:#a3ff12;color:#07111f}.content{padding-top:38px}
-@media(max-width:900px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:14px 20px;gap:10px}.top-nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;padding-bottom:2px}.top-nav button{flex:0 0 auto}.top-actions{margin-left:auto}}
-@media(max-width:700px){.topbar{height:auto;padding:12px 15px;background:#0c1a2a}.top-nav{gap:4px}.top-nav button{font-size:12px;padding:10px 11px}.saved-indicator{display:none}.content{padding:25px 16px 45px}}
-
-/* Graphite Grey theme + subtle dynamic interactions */
 :root{
- --navy:#171b20;--blue:#b9c2cb;--cyan:#d5dbe1;--ink:#e7ebef;
- --muted:#a0a9b2;--line:#3b434c;--bg:#20252b;--white:#2b3138;
- --green:#c4ccd3;--shadow:0 20px 55px rgba(0,0,0,.34);
- color-scheme:dark;
+  --canvas:#030508;
+  --surface:#0a0f18;
+  --surface-elevated:#0f1623;
+  --border:rgba(148,163,184,0.14);
+  --border-strong:rgba(148,163,184,0.28);
+  --text:#f1f5f9;
+  --text-muted:#94a3b8;
+  --text-dim:#64748b;
+  --red:#ef233c;
+  --red-glow:rgba(239,35,60,0.38);
+  --blue:#0ea5e9;
+  --blue-glow:rgba(14,165,233,0.40);
+  --font-display:'Outfit',system-ui,-apple-system,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:dark;
 }
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- background:radial-gradient(ellipse at 12% 0%,#414951 0,transparent 32%),
- radial-gradient(ellipse at 88% 12%,#343b43 0,transparent 34%),#20252b;
- color:#e7ebef;
+  margin:0;
+  background:var(--canvas);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-.topbar{background:rgba(31,37,43,.94);border-color:#424a53;backdrop-filter:blur(16px)}
-.brand{color:#f1f3f5}
-.brand-mark{background:linear-gradient(135deg,#d6dce1,#737e88);color:#171b20;box-shadow:0 7px 22px #0005}
-.top-nav button{color:#c0c7ce;transition:background .22s ease,color .22s ease,transform .22s ease}
-.top-nav button.active,.top-nav button:hover{background:#cbd2d91c;color:#f4f6f8;box-shadow:inset 0 -2px #c4ccd3}
-.top-actions .avatar{background:linear-gradient(145deg,#d6dce1,#7e8993);color:#20252b}
-.circle{background:#30373f;border-color:#4a535d;color:#e0e5e9;transition:transform .2s ease,border-color .2s ease}
-.circle:hover{transform:translateY(-2px);border-color:#c4ccd3}
-.content{animation:content-enter .48s cubic-bezier(.2,.7,.2,1) both}
-@keyframes content-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.page.active{animation:page-enter .32s ease both}
-@keyframes page-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{color:#c4ccd3}
-.welcome h1,.stat strong{color:#f0f2f4}
-.sub,.crumb{color:#aab3bc}
-.btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
-.btn:hover{transform:translateY(-2px)}
-.primary{background:linear-gradient(115deg,#d1d7dc,#89949e);color:#171b20;box-shadow:0 8px 22px #0005}
-.primary:hover{filter:brightness(1.08);box-shadow:0 11px 28px #0007}
-.secondary{background:#343b43;border-color:#505a64;color:#e0e5e9}
-.secondary:hover{border-color:#c4ccd3;color:#fff;background:#3d454e}
-.stat,.panel,.client-shell{
- background:linear-gradient(145deg,rgba(55,63,71,.96),rgba(39,45,52,.98));
- border-color:#48515b;box-shadow:0 9px 28px rgba(0,0,0,.2);
- transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ================= LANDING PAGE ================= */
+#vajraLanding[hidden]{display:none}
+#vajraLanding{
+  position:relative;
+  min-height:100vh;
+  background:var(--canvas);
+  isolation:isolate;
 }
-.stat:hover{transform:translateY(-4px);border-color:#89949e;box-shadow:0 16px 34px #0005}
-.stat-icon{background:#4a535d;color:#e0e5e9}
-.trend{color:#c4ccd3}
-.panel-head{border-color:#454e58}
-.filters input,.filters select,.field input,.field textarea,.field select{
- background:#252b31;border-color:#535d67;color:#eef1f4;transition:border-color .2s ease,box-shadow .2s ease;
+
+/* Faint cybernetic grid & circuit backdrop */
+.cyber-bg{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-color:#030508;
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,0.045) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 35%, #000 45%, transparent 100%);
 }
-.field label{color:#d0d6dc}
-.field input:focus,.field textarea:focus,.field select:focus,.filters input:focus,.filters select:focus{
- border-color:#c4ccd3;box-shadow:0 0 0 3px #c4ccd31b;
+.ambient-glow{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle 520px at 18% 28%, rgba(239,35,60,0.14), transparent 70%),
+    radial-gradient(circle 540px at 82% 28%, rgba(14,165,233,0.15), transparent 70%),
+    radial-gradient(circle 680px at 50% 78%, rgba(14,165,233,0.07), transparent 75%);
 }
-th{background:#30373e;color:#b2bbc3}
-td{border-color:#414a53;color:#cbd1d7}
-td strong{color:#f0f2f4}
-td small{color:#a0a9b2}
-tbody tr{transition:background .18s ease}
-tbody tr:hover{background:#ffffff08}
-.sent{background:#46515b;color:#edf1f4}
-.draft{background:#3b424a;color:#c5cbd1}
-.approved{background:#505a63;color:#f0f3f5}
-.review{background:#5a5145;color:#f0e4d2}
-.preview{
- background:radial-gradient(circle at 90% 10%,#68737d 0,transparent 37%),
- linear-gradient(145deg,#20252b,#3b444d);
- border:1px solid #68737d;box-shadow:0 20px 48px #0006;
+.circuit-overlay{
+  position:absolute;
+  top:68px;
+  left:0;
+  right:0;
+  height:680px;
+  z-index:-1;
+  pointer-events:none;
+  opacity:0.35;
+  overflow:hidden;
 }
-.preview .eyebrow,.client-hero .eyebrow{color:#e1e5e9}
-.preview p,.preview-meta{color:#d1d7dc}
-.preview-line{background:#69737c}
-.client-shell{background:#30373e;border-color:#515b65}
-.client-hero{background:radial-gradient(circle at 90% 10%,#626d77 0,transparent 40%),linear-gradient(120deg,#20252b,#424b54)}
-.client-hero p,.client-body p,.client-body ul{color:#c3cbd2!important}
-.client-body h3{color:#f0f2f4}
-.client-body [style*="border-top"]{border-color:#525c66!important}
-.toast{background:#d7dde2;color:#20252b}
-.share-result{background:#3b444d;color:#e7ebef}
-.share-result a{color:#e1e6ea}
-.auth-card{background:#30373e;color:#eef1f4}
-.auth-card h2{color:#f4f6f8}.auth-card p{color:#c0c8cf}
-@media(max-width:900px){.top-nav{scrollbar-width:thin;scrollbar-color:#737e88 transparent}}
-@media(hover:none){.stat:hover,.btn:hover{transform:none}}
+.circuit-overlay svg{width:100%;height:100%;display:block}
+
+/* Sticky Top Bar */
+.landing-header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:68px;
+  background:rgba(3,5,8,0.84);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.landing-header-inner{
+  max-width:1200px;
+  height:100%;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+}
+.landing-logo{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  color:#f8fafc;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.landing-logo svg{width:28px;height:28px;flex-shrink:0}
+.landing-nav{
+  display:flex;
+  align-items:center;
+  gap:32px;
+}
+.landing-nav a{
+  position:relative;
+  font-size:0.9375rem;
+  font-weight:500;
+  color:var(--text-muted);
+  padding:8px 2px;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:color 180ms cubic-bezier(0.16,1,0.3,1);
+}
+.landing-nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:3px;
+  height:2px;
+  background:linear-gradient(90deg, var(--red), var(--blue));
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform 200ms cubic-bezier(0.16,1,0.3,1);
+}
+.landing-nav a:hover,
+.landing-nav a.active{color:#ffffff}
+.landing-nav a:hover::after,
+.landing-nav a.active::after{transform:scaleX(1)}
+
+.mobile-nav-toggle{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--text);
+  padding:0;
+}
+.mobile-drawer{
+  display:none;
+  position:fixed;
+  top:68px;
+  left:0;
+  right:0;
+  z-index:49;
+  background:rgba(6,9,15,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:16px 24px 24px;
+  flex-direction:column;
+  gap:6px;
+}
+.mobile-drawer.open{display:flex}
+.mobile-drawer a{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:1rem;
+  font-weight:500;
+  color:var(--text-muted);
+}
+.mobile-drawer a:hover{background:rgba(255,255,255,0.05);color:#fff}
+
+/* Hero Section */
+.hero-section{
+  position:relative;
+  max-width:1200px;
+  margin:0 auto;
+  padding:28px 24px 72px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.hero-visual-stage{
+  position:relative;
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-visual-stage::before{
+  content:'';
+  position:absolute;
+  inset:8% 4%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 22% 50%, rgba(239,35,60,0.22), transparent 55%),
+    radial-gradient(circle at 78% 50%, rgba(14,165,233,0.24), transparent 55%);
+  filter:blur(44px);
+  z-index:0;
+  pointer-events:none;
+}
+.hero-image-frame{
+  position:relative;
+  z-index:1;
+  width:100%;
+  background:#000;
+  border-radius:18px;
+  border:1px solid rgba(148,163,184,0.14);
+  box-shadow:
+    -18px 0 60px rgba(239,35,60,0.12),
+    18px 0 60px rgba(14,165,233,0.14),
+    0 24px 70px rgba(0,0,0,0.75);
+  overflow:hidden;
+}
+.hero-image-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:70vh;
+  object-fit:contain;
+  margin:0 auto;
+}
+.hero-image-fallback{
+  display:none;
+  padding:64px 24px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 40%, rgba(14,165,233,0.12), #030508 75%);
+}
+.hero-image-frame.img-failed img{display:none}
+.hero-image-frame.img-failed .hero-image-fallback{display:block}
+
+.hero-cta-block{
+  margin-top:26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+}
+.hero-subtitle{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:clamp(1rem, 1.4vw, 1.2rem);
+  font-weight:500;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:#cbd5e1;
+  text-wrap:balance;
+}
+.cta-secured{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:52px;
+  padding:14px 34px;
+  border-radius:10px;
+  border:1px solid rgba(56,189,248,0.55);
+  background:linear-gradient(100deg, rgba(220,38,38,0.92) 0%, rgba(14,165,233,0.92) 100%);
+  color:#ffffff;
+  font-family:var(--font-display);
+  font-size:0.95rem;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  box-shadow:
+    0 0 26px rgba(239,35,60,0.34),
+    0 0 42px rgba(14,165,233,0.36),
+    inset 0 1px 0 rgba(255,255,255,0.28);
+  transition:transform 180ms cubic-bezier(0.16,1,0.3,1), box-shadow 180ms cubic-bezier(0.16,1,0.3,1), filter 180ms cubic-bezier(0.16,1,0.3,1);
+}
+.cta-secured:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.08);
+  box-shadow:
+    0 0 34px rgba(239,35,60,0.48),
+    0 0 58px rgba(14,165,233,0.52),
+    inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.cta-secured:active{transform:translateY(0)}
+.cta-secured svg{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  transition:transform 180ms cubic-bezier(0.16,1,0.3,1);
+}
+.cta-secured:hover svg{transform:translateX(4px)}
+
+/* Sections Shared Layout */
+.section-shell{
+  max-width:1200px;
+  margin:0 auto;
+  padding:80px 24px;
+  border-top:1px solid var(--border);
+}
+.section-head{
+  max-width:680px;
+  margin-bottom:44px;
+}
+.section-kicker{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:0.78rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--blue);
+  margin-bottom:10px;
+}
+.section-title{
+  margin:0 0 14px;
+  font-family:var(--font-display);
+  font-size:clamp(1.75rem, 3vw, 2.5rem);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-0.02em;
+  color:#f8fafc;
+  text-wrap:balance;
+}
+.section-desc{
+  margin:0;
+  color:var(--text-muted);
+  font-size:1rem;
+  max-width:62ch;
+}
+
+/* Services Asymmetric Bento Grid */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(12, 1fr);
+  gap:20px;
+}
+.service-card{
+  position:relative;
+  background:linear-gradient(160deg, rgba(15,22,35,0.92), rgba(9,13,22,0.96));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:22px;
+  transition:border-color 180ms ease, transform 180ms cubic-bezier(0.16,1,0.3,1);
+}
+.service-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--border-strong);
+}
+.service-card.span-7{grid-column:span 7}
+.service-card.span-5{grid-column:span 5}
+.service-card.accent-red{
+  background:radial-gradient(circle at 100% 0%, rgba(239,35,60,0.09), transparent 55%), linear-gradient(160deg, rgba(15,22,35,0.94), rgba(9,13,22,0.98));
+}
+.service-card.accent-blue{
+  background:radial-gradient(circle at 100% 0%, rgba(14,165,233,0.09), transparent 55%), linear-gradient(160deg, rgba(15,22,35,0.94), rgba(9,13,22,0.98));
+}
+.service-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.service-icon{
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.03);
+}
+.accent-red .service-icon{color:#ff4d61;border-color:rgba(239,35,60,0.28)}
+.accent-blue .service-icon{color:#38bdf8;border-color:rgba(14,165,233,0.28)}
+.service-num{
+  font-family:var(--font-mono);
+  font-size:0.8rem;
+  color:var(--text-dim);
+  font-variant-numeric:tabular-nums;
+}
+.service-card h3{
+  margin:0 0 10px;
+  font-family:var(--font-display);
+  font-size:1.3rem;
+  font-weight:650;
+  color:#f8fafc;
+  letter-spacing:-0.01em;
+}
+.service-card p{
+  margin:0;
+  font-size:0.95rem;
+  color:var(--text-muted);
+}
+.service-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  font-size:0.82rem;
+  color:#cbd5e1;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+}
+.service-action{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  align-self:flex-start;
+  background:transparent;
+  border:0;
+  padding:6px 0;
+  font-size:0.875rem;
+  font-weight:600;
+  color:#e2e8f0;
+  white-space:nowrap;
+  transition:color 160ms ease, transform 160ms ease;
+}
+.accent-red .service-action:hover{color:#ff5c70}
+.accent-blue .service-action:hover{color:#38bdf8}
+.service-action svg{width:15px;height:15px}
+
+/* About Us Split Layout */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:44px;
+  align-items:start;
+}
+.pillars-list{
+  display:grid;
+  gap:24px;
+  margin-top:28px;
+}
+.pillar-row{
+  padding-top:20px;
+  border-top:1px solid var(--border);
+}
+.pillar-row h3{
+  margin:0 0 6px;
+  font-family:var(--font-display);
+  font-size:1.1rem;
+  font-weight:650;
+  color:#f8fafc;
+}
+.pillar-row p{
+  margin:0;
+  font-size:0.9375rem;
+  color:var(--text-muted);
+}
+.about-panel{
+  background:linear-gradient(165deg, rgba(16,24,39,0.95), rgba(8,12,20,0.98));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:32px;
+}
+.about-panel h3{
+  margin:0 0 18px;
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  color:#f8fafc;
+}
+.standards-rows{
+  display:grid;
+  gap:16px;
+}
+.standard-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.standard-item:last-child{border-bottom:0;padding-bottom:0}
+.standard-item strong{
+  font-size:0.9375rem;
+  font-weight:600;
+  color:#e2e8f0;
+}
+.standard-item span{
+  font-family:var(--font-mono);
+  font-size:0.8rem;
+  color:var(--text-muted);
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.portal-bridge{
+  margin-top:26px;
+  padding-top:22px;
+  border-top:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.portal-bridge p{
+  margin:0;
+  font-size:0.875rem;
+  color:var(--text-muted);
+}
+.btn-outline-cyber{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  padding:10px 18px;
+  border-radius:8px;
+  border:1px solid var(--border-strong);
+  background:rgba(255,255,255,0.03);
+  color:#f8fafc;
+  font-size:0.875rem;
+  font-weight:600;
+  white-space:nowrap;
+  transition:border-color 180ms ease, background 180ms ease;
+}
+.btn-outline-cyber:hover{
+  border-color:var(--blue);
+  background:rgba(14,165,233,0.1);
+}
+
+/* Contact Section */
+.contact-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:44px;
+  align-items:start;
+}
+.contact-details{
+  display:grid;
+  gap:22px;
+  margin-top:28px;
+}
+.contact-detail-row{
+  padding-top:18px;
+  border-top:1px solid var(--border);
+}
+.contact-detail-row small{
+  display:block;
+  font-family:var(--font-mono);
+  font-size:0.75rem;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+  color:var(--text-dim);
+  margin-bottom:4px;
+}
+.contact-detail-row strong{
+  font-size:1rem;
+  font-weight:600;
+  color:#f1f5f9;
+}
+.contact-form-card{
+  background:linear-gradient(160deg, rgba(15,22,35,0.95), rgba(8,12,20,0.98));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:32px;
+}
+.form-row-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.c-field{margin-bottom:18px}
+.c-field label{
+  display:block;
+  font-size:0.8125rem;
+  font-weight:600;
+  color:#cbd5e1;
+  margin-bottom:7px;
+}
+.c-field input,
+.c-field select,
+.c-field textarea{
+  width:100%;
+  background:#05080f;
+  border:1px solid var(--border-strong);
+  border-radius:8px;
+  padding:12px 14px;
+  color:#f8fafc;
+  font-size:0.9375rem;
+  transition:border-color 160ms ease, box-shadow 160ms ease;
+}
+.c-field textarea{min-height:110px;resize:vertical}
+.c-field input:focus,
+.c-field select:focus,
+.c-field textarea:focus{
+  outline:none;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(14,165,233,0.16);
+}
+.form-error{
+  display:none;
+  margin:0 0 16px;
+  padding:10px 14px;
+  border-radius:8px;
+  background:rgba(239,35,60,0.12);
+  border:1px solid rgba(239,35,60,0.35);
+  color:#fda4af;
+  font-size:0.875rem;
+}
+.form-error.show{display:block}
+.form-success{
+  display:none;
+  padding:22px;
+  border-radius:10px;
+  background:rgba(14,165,233,0.09);
+  border:1px solid rgba(14,165,233,0.32);
+}
+.form-success.show{display:block}
+.form-success h4{margin:0 0 6px;font-family:var(--font-display);font-size:1.15rem;color:#f8fafc}
+.form-success p{margin:0 0 14px;font-size:0.9375rem;color:var(--text-muted)}
+
+/* Footer */
+.landing-footer{
+  border-top:1px solid var(--border);
+  padding:32px 24px;
+  max-width:1200px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  color:var(--text-dim);
+  font-size:0.875rem;
+}
+.footer-links{
+  display:flex;
+  align-items:center;
+  gap:22px;
+  flex-wrap:wrap;
+}
+.footer-links a,
+.footer-links button{
+  background:transparent;
+  border:0;
+  padding:4px 0;
+  color:var(--text-muted);
+  font-size:0.875rem;
+  white-space:nowrap;
+}
+.footer-links a:hover,
+.footer-links button:hover{color:#fff}
+
+/* ================= PROPOSAL WORKSPACE (preserved & wired) ================= */
+.app{min-height:100vh;display:block}
+.app[hidden]{display:none}
+.main{min-width:0}
+.topbar{height:76px;padding:0 clamp(18px,4vw,56px);gap:24px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,15,24,0.95);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;color:#f8fafc;font-family:var(--font-display);font-weight:700;letter-spacing:0.06em;font-size:1.1rem}
+.brand-mark{height:32px;width:32px;border-radius:8px;background:linear-gradient(135deg,var(--red),var(--blue));display:grid;place-items:center;font-weight:800;color:#fff}
+.top-nav{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;min-width:0}
+.top-nav button{width:auto;white-space:nowrap;border:0;background:transparent;color:var(--text-muted);text-align:center;padding:10px 13px;border-radius:8px;display:flex;align-items:center;gap:7px;font-size:0.875rem;font-weight:500}
+.top-nav button.active,.top-nav button:hover{background:rgba(14,165,233,0.12);color:#f8fafc}
+.top-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.content{max-width:1360px;margin:0 auto;padding:34px 28px 60px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:26px}
+.eyebrow{font-family:var(--font-mono);font-size:0.75rem;color:var(--blue);font-weight:500;text-transform:uppercase;letter-spacing:0.12em}
+.welcome h1{font-family:var(--font-display);font-size:1.85rem;line-height:1.2;margin:6px 0;color:#f8fafc;letter-spacing:-0.02em}
+.sub{color:var(--text-muted);margin:0;font-size:0.9rem}
+.btn{border:0;border-radius:8px;padding:10px 18px;font-size:0.875rem;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.primary{background:linear-gradient(100deg,var(--red),var(--blue));color:#fff}
+.primary:hover{filter:brightness(1.08)}
+.secondary{background:var(--surface-elevated);border:1px solid var(--border-strong);color:var(--text)}
+.secondary:hover{border-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat,.panel,.client-shell{background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.stat{padding:18px 20px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:0.82rem}
+.stat strong{display:block;font-family:var(--font-display);font-size:1.75rem;margin:8px 0 3px;color:#f8fafc;font-variant-numeric:tabular-nums}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+.panel-head h2{font-family:var(--font-display);font-size:1.05rem;margin:0;color:#f8fafc}
+.panel-head p{font-size:0.82rem;color:var(--text-muted);margin:2px 0 0}
+.filters{display:flex;gap:10px}
+.filters input,.filters select,.field input,.field textarea,.field select{border:1px solid var(--border-strong);border-radius:8px;padding:9px 12px;color:var(--text);background:#05080f;font-size:0.875rem;outline:none}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th{text-align:left;padding:12px 20px;color:var(--text-dim);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;background:#070b12}
+td{padding:14px 20px;border-top:1px solid var(--border);font-size:0.875rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+td strong{display:block;color:#f8fafc}
+td small{color:var(--text-dim);font-size:0.78rem}
+.status{display:inline-flex;align-items:center;font-size:0.8rem;font-weight:600}
+.sent{color:#38bdf8}.draft{color:#94a3b8}.approved{color:#4ade80}.review{color:#fbbf24}
+.row-actions{border:0;background:transparent;color:var(--text-muted);font-size:16px;padding:6px 10px}
+.empty{padding:38px;text-align:center;color:var(--text-muted)}
+.page{display:none}.page.active{display:block}
+.form-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,0.85fr);gap:20px}
+.form-card{padding:24px}
+.form-card h2{font-family:var(--font-display);font-size:1.15rem;margin:0 0 4px;color:#f8fafc}
+.form-card .hint{font-size:0.85rem;color:var(--text-muted);margin:0 0 20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:0.78rem;font-weight:600;color:#cbd5e1;margin-bottom:6px;letter-spacing:0.04em}
+.field input,.field textarea,.field select{width:100%}
+.field textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{background:radial-gradient(circle at 90% 10%, rgba(14,165,233,0.16), transparent 45%), linear-gradient(155deg,#070b12,#0d1522);border:1px solid var(--border-strong);padding:26px;border-radius:14px;color:#f8fafc;min-height:440px;position:relative}
+.preview h2{font-family:var(--font-display);font-size:1.65rem;line-height:1.2;margin:14px 0}
+.preview p{color:var(--text-muted);font-size:0.875rem}
+.preview-meta{position:absolute;bottom:24px;left:26px;font-size:0.78rem;color:var(--text-dim)}
+.preview-price{font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-top:24px}
+.preview-line{height:1px;background:var(--border);margin:18px 0}
+.client-shell{max-width:860px;margin:0 auto;overflow:hidden}
+.client-hero{padding:44px;background:radial-gradient(circle at 90% 15%, rgba(14,165,233,0.18), transparent 45%), linear-gradient(135deg,#060910,#0f1726);border-bottom:1px solid var(--border)}
+.client-hero h2{font-family:var(--font-display);font-size:2rem;line-height:1.15;margin:12px 0;color:#f8fafc}
+.client-body{padding:32px 44px}
+.client-body h3{font-family:var(--font-display);font-size:1rem;color:#f8fafc}
+.client-body p{color:var(--text-muted);font-size:0.92rem}
+.client-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.share-result{display:none;margin-top:15px;padding:12px 14px;border-radius:8px;background:#070b12;border:1px solid var(--border);font-size:0.85rem;overflow-wrap:anywhere}
+.share-result a{color:#38bdf8;text-decoration:underline}
+.version-list{display:grid;gap:10px}
+.version-item{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:#070b12}
+.version-item strong{color:#f8fafc}
+.version-item p{margin:4px 0 0;font-size:0.85rem}
+.toast{position:fixed;right:24px;bottom:24px;z-index:120;background:#0f172a;border:1px solid var(--blue);color:#f8fafc;padding:12px 18px;border-radius:10px;font-size:0.875rem;opacity:0;transform:translateY(10px);transition:200ms ease;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Responsive Breakpoints */
+@media(max-width:960px){
+  .service-card.span-7,
+  .service-card.span-5{grid-column:span 6}
+  .about-grid,
+  .contact-grid,
+  .form-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .landing-nav{display:none}
+  .mobile-nav-toggle{display:inline-flex}
+  .hero-section{padding:20px 16px 52px}
+  .section-shell{padding:56px 16px}
+  .services-grid{grid-template-columns:1fr}
+  .service-card.span-7,
+  .service-card.span-5{grid-column:span 1;padding:22px}
+  .form-row-two,.two{grid-template-columns:1fr}
+  .contact-form-card,.about-panel{padding:22px}
+  .topbar{height:auto;flex-wrap:wrap;padding:12px 16px}
+  .top-nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}
+  .content{padding:24px 16px 48px}
+  .client-hero,.client-body{padding:24px 20px}
+  .stats{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 }
-
-
-/* Original VAJRA opening photograph — do not recreate or alter the source image */
-#vajraOpening{position:fixed;inset:0;z-index:9999;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;padding:2rem 1rem;background:#000}
-#vajraOpening[hidden]{display:none}
-#vajraOpening .hero-brand-image{display:block;width:min(96vw,1400px);max-width:calc(100vw - 32px);max-height:calc(100vh - 120px);height:auto;object-fit:contain;margin:0 auto;flex:0 1 auto}
-#vajraOpening .opening-enter{position:static;left:auto;bottom:auto;transform:none;margin-top:1.5rem;border:1px solid #bfc5cc;background:rgba(24,28,33,.82);color:#fff;border-radius:6px;padding:12px 24px;font-weight:650;letter-spacing:.08em}
-#vajraOpening .opening-enter:hover{background:#343b43}
-@media(prefers-reduced-motion:reduce){#vajraOpening *{transition:none!important}}
-@media print{body{background:#fff!important;color:#111!important}.client-shell{box-shadow:none;border:0;max-width:none}.client-hero{background:#102033!important;print-color-adjust:exact}.client-tools,.client-actions,#clientFeedback,.welcome{display:none!important}.client-body{padding:20px}.page{display:none!important}#client.page.active{display:block!important}}
-.version-list{display:grid;gap:10px}.version-item{border:1px solid #30445a;border-radius:9px;padding:12px 14px;background:#0b1928}.version-item strong{color:#eaf2fa}.version-item p{margin:4px 0 0;font-size:12px}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  #vajraLanding,.topbar,.welcome,.client-tools,.client-actions,#clientFeedback{display:none!important}
+  .app{display:block!important}
+  .page{display:none!important}
+  #client.page.active{display:block!important}
+  .client-shell{box-shadow:none;border:0;max-width:none}
+  .client-hero{background:#0f1726!important;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
 
-<section id="vajraOpening" aria-label="VAJRA opening photograph" style="position:fixed;inset:0;z-index:9999;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;padding:2rem 1rem;background:#000000">
- <img class="hero-brand-image" src="https://i.ibb.co/8LtyrqtW/Whats-App-Image-2026-11-24-at-3-19-29-PM.jpg" alt="Vajra Cybertech - Secure, Analyse, Innovate" style="display:block;width:min(96vw,1400px);max-width:calc(100vw - 32px);max-height:calc(100vh - 120px);height:auto;object-fit:contain;margin:0 auto;flex:0 1 auto">
- <button class="opening-enter" id="enterVajra" type="button" style="position:relative;z-index:10000;pointer-events:auto;margin-top:24px;transform:none;cursor:pointer">Enter workspace</button>
-</section>
+<div id="vajraLanding">
+  <div class="cyber-bg" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="circuit-overlay" aria-hidden="true">
+    <svg viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 170H165L210 215H310" stroke="url(#redTrace)" stroke-width="1.2"/>
+      <path d="M0 245H130L170 285H265" stroke="url(#redTrace)" stroke-width="1"/>
+      <circle cx="310" cy="215" r="3.5" stroke="#ef233c" stroke-width="1.2"/>
+      <circle cx="265" cy="285" r="3" stroke="#ef233c" stroke-width="1.2"/>
+      <path d="M1440 170H1275L1230 215H1130" stroke="url(#blueTrace)" stroke-width="1.2"/>
+      <path d="M1440 245H1310L1270 285H1175" stroke="url(#blueTrace)" stroke-width="1"/>
+      <circle cx="1130" cy="215" r="3.5" stroke="#0ea5e9" stroke-width="1.2"/>
+      <circle cx="1175" cy="285" r="3" stroke="#0ea5e9" stroke-width="1.2"/>
+      <defs>
+        <linearGradient id="redTrace" x1="0" y1="0" x2="310" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ef233c" stop-opacity="0"/>
+          <stop offset="1" stop-color="#ef233c" stop-opacity="0.75"/>
+        </linearGradient>
+        <linearGradient id="blueTrace" x1="1440" y1="0" x2="1130" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0ea5e9" stop-opacity="0"/>
+          <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.75"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
 
-<div class="app">
+  <header class="landing-header">
+    <div class="landing-header-inner">
+      <a href="#home" class="landing-logo" aria-label="Vajra Cybertech Home">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M16 2.5L27 7V15.5C27 22.1 22.2 27.6 16 29.5C9.8 27.6 5 22.1 5 15.5V7L16 2.5Z" stroke="url(#vajraMarkGrad)" stroke-width="2" fill="#070b12"/>
+          <path d="M10.5 15.5C12.1 13.1 14 12 16 12C18 12 19.9 13.1 21.5 15.5C19.9 17.9 18 19 16 19C14 19 12.1 17.9 10.5 15.5Z" stroke="#e2e8f0" stroke-width="1.6"/>
+          <circle cx="16" cy="15.5" r="2" fill="#0ea5e9"/>
+          <defs>
+            <linearGradient id="vajraMarkGrad" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ef233c"/>
+              <stop offset="1" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Vajra</span>
+      </a>
+
+      <nav class="landing-nav" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- Hero centered around the provided Vajra Cybertech image -->
+    <section class="hero-section" id="home" aria-label="Vajra Cybertech Hero">
+      <div class="hero-visual-stage">
+        <div class="hero-image-frame" id="heroImageFrame">
+          <img
+            src="/assets/aistudio/WhatsApp_Image_2026-11-24_at_3.19.29_PM_a1510f73.jpeg"
+            alt="Vajra Cybertech — Secure, Analyse, Innovate — VAPT, Web Development, Cybersecurity Consulting, and Application Security"
+            referrerpolicy="no-referrer"
+            onerror="this.parentElement.classList.add('img-failed')"
+          />
+          <div class="hero-image-fallback">
+            <h1 style="font-family:var(--font-display);font-size:2.75rem;margin:0 0 8px;letter-spacing:0.14em">VAJRA CYBERTECH</h1>
+            <p style="margin:0;color:var(--text-muted);letter-spacing:0.2em">SECURE · ANALYSE · INNOVATE</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta-block">
+        <p class="hero-subtitle">Empowering Digital Defense</p>
+        <a href="#contact" class="cta-secured" id="getSecuredBtn">
+          <span>GET SECURED</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Core Services -->
+    <section class="section-shell" id="services">
+      <div class="section-head">
+        <span class="section-kicker">Core Capabilities</span>
+        <h2 class="section-title">Offensive security testing and resilient engineering under one roof.</h2>
+        <p class="section-desc">Every engagement combines manual adversarial analysis with practical engineering guidance so your infrastructure and applications stay protected as you ship.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card span-7 accent-red">
+          <div>
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L4 5.5V11.5C4 16.9 7.4 21.5 12 23C16.6 21.5 20 16.9 20 11.5V5.5L12 2Z"/>
+                  <rect x="9.5" y="11" width="5" height="4.5" rx="1"/>
+                  <path d="M10.5 11V9.5C10.5 8.7 11.2 8 12 8C12.8 8 13.5 8.7 13.5 9.5V11"/>
+                </svg>
+              </div>
+              <span class="service-num">01</span>
+            </div>
+            <h3>VAPT</h3>
+            <p>Full-scope Vulnerability Assessment and Penetration Testing across external perimeters, internal networks, cloud workloads, and APIs. We verify exploitability manually and deliver reproducible proof-of-concept remediation steps.</p>
+          </div>
+          <div>
+            <div class="service-meta">
+              <span>Network &amp; Cloud Pentesting</span>
+              <span aria-hidden="true">·</span>
+              <span>Exploit Verification</span>
+              <span aria-hidden="true">·</span>
+              <span>Retesting Included</span>
+            </div>
+            <button class="service-action" type="button" data-scope-service="VAPT">
+              <span>Scope VAPT engagement</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="service-card span-5 accent-blue">
+          <div>
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17"/>
+                  <polyline points="16 7 21 12 16 17"/>
+                  <line x1="13.5" y1="5" x2="10.5" y2="19"/>
+                </svg>
+              </div>
+              <span class="service-num">02</span>
+            </div>
+            <h3>Web Development</h3>
+            <p>Custom web platforms and customer portals engineered with hardened authentication, strict input validation, fast response budgets, and responsive layouts across desktop and mobile.</p>
+          </div>
+          <div>
+            <div class="service-meta">
+              <span>Secure-by-Design Architecture</span>
+              <span aria-hidden="true">·</span>
+              <span>Responsive Web Apps</span>
+            </div>
+            <button class="service-action" type="button" data-scope-service="Web Development">
+              <span>Scope Web Development</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="service-card span-5 accent-blue">
+          <div>
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L4 5.5V11.5C4 16.9 7.4 21.5 12 23C16.6 21.5 20 16.9 20 11.5V5.5L12 2Z"/>
+                  <polyline points="9 12.5 11.2 14.7 15.5 10"/>
+                </svg>
+              </div>
+              <span class="service-num">03</span>
+            </div>
+            <h3>Cybersecurity Consulting</h3>
+            <p>Strategic architecture reviews, threat modeling, compliance gap assessments, and prioritized risk roadmaps aligned with your operational constraints.</p>
+          </div>
+          <div>
+            <div class="service-meta">
+              <span>Threat Modeling</span>
+              <span aria-hidden="true">·</span>
+              <span>ISO 27001 / SOC 2 Readiness</span>
+            </div>
+            <button class="service-action" type="button" data-scope-service="Cybersecurity Consulting">
+              <span>Scope Consulting</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <article class="service-card span-7 accent-blue">
+          <div>
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.5 19H6.5C4 19 2 17 2 14.5C2 12.2 3.7 10.3 6 10C6.7 6.6 9.7 4 13.3 4C17.2 4 20.4 7 20.7 10.8C22 11.4 23 12.8 23 14.5C23 17 20.6 19 17.5 19Z"/>
+                  <polyline points="12 11 12 16"/>
+                  <polyline points="9.5 13.5 12 11 14.5 13.5"/>
+                </svg>
+              </div>
+              <span class="service-num">04</span>
+            </div>
+            <h3>Application Security</h3>
+            <p>Deep-dive web, mobile, and API security reviews covering business-logic flaws, session integrity, authorization boundaries, and CI/CD security controls.</p>
+          </div>
+          <div>
+            <div class="service-meta">
+              <span>OWASP Top 10 &amp; API Security</span>
+              <span aria-hidden="true">·</span>
+              <span>Source &amp; Logic Review</span>
+              <span aria-hidden="true">·</span>
+              <span>DevSecOps Controls</span>
+            </div>
+            <button class="service-action" type="button" data-scope-service="Application Security">
+              <span>Scope Application Security</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section class="section-shell" id="about">
+      <div class="about-grid">
+        <div>
+          <span class="section-kicker">About Us</span>
+          <h2 class="section-title">Built around three principles: Secure, Analyse, Innovate.</h2>
+          <p class="section-desc">Vajra Cybertech partners with engineering and leadership teams to identify real-world attack paths, build hardened web systems, and turn security assessments into clear engineering execution.</p>
+
+          <div class="pillars-list">
+            <div class="pillar-row">
+              <h3>01. Secure</h3>
+              <p>Establish resilient defensive baselines across networks, cloud configurations, identities, and production web applications before deployment.</p>
+            </div>
+            <div class="pillar-row">
+              <h3>02. Analyse</h3>
+              <p>Combine precision reconnaissance with manual exploitation testing to separate genuine business risk from automated scanner noise.</p>
+            </div>
+            <div class="pillar-row">
+              <h3>03. Innovate</h3>
+              <p>Embed practical security controls directly into modern web architectures and release workflows without slowing product delivery.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="about-panel" aria-label="Engagement Standards and Proposal Portal">
+          <h3>How every engagement operates</h3>
+          <div class="standards-rows">
+            <div class="standard-item">
+              <strong>Testing Frameworks</strong>
+              <span>OWASP WSTG · ASVS · PTES</span>
+            </div>
+            <div class="standard-item">
+              <strong>Verification Method</strong>
+              <span>Manual Exploitation + PoC</span>
+            </div>
+            <div class="standard-item">
+              <strong>Remediation Retest</strong>
+              <span>Included Post-Fix Check</span>
+            </div>
+            <div class="standard-item">
+              <strong>Deliverable Formats</strong>
+              <span>Executive Summary + Dev Fixes</span>
+            </div>
+          </div>
+
+          <div class="portal-bridge">
+            <p>Managing active client proposals or reviewing a shared scope?</p>
+            <button class="btn-outline-cyber" id="openWorkspaceBtn" type="button">
+              <span>Open Proposal Portal</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-shell" id="contact">
+      <div class="contact-grid">
+        <div>
+          <span class="section-kicker">Contact</span>
+          <h2 class="section-title">Start your security assessment or web build.</h2>
+          <p class="section-desc">Share your scope, timeline, or target environment. Our security engineers respond with a tailored proposal and testing plan.</p>
+
+          <div class="contact-details">
+            <div class="contact-detail-row">
+              <small>Core Practice Areas</small>
+              <strong>VAPT · Web Development · Consulting · AppSec</strong>
+            </div>
+            <div class="contact-detail-row">
+              <small>Engagement Turnaround</small>
+              <strong>Scoping call &amp; proposal within 24 business hours</strong>
+            </div>
+            <div class="contact-detail-row">
+              <small>Direct Inquiries</small>
+              <strong>security@vajracybertech.com</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row-two">
+              <div class="c-field">
+                <label for="cName">Full Name</label>
+                <input id="cName" type="text" placeholder="Aarav Mehta" required />
+              </div>
+              <div class="c-field">
+                <label for="cEmail">Work Email</label>
+                <input id="cEmail" type="email" placeholder="aarav@company.com" required />
+              </div>
+            </div>
+            <div class="form-row-two">
+              <div class="c-field">
+                <label for="cCompany">Company / Organization</label>
+                <input id="cCompany" type="text" placeholder="Acme Technologies" required />
+              </div>
+              <div class="c-field">
+                <label for="cService">Primary Service</label>
+                <select id="cService">
+                  <option value="VAPT">VAPT</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Cybersecurity Consulting">Cybersecurity Consulting</option>
+                  <option value="Application Security">Application Security</option>
+                </select>
+              </div>
+            </div>
+            <div class="c-field">
+              <label for="cNotes">Scope &amp; Objectives</label>
+              <textarea id="cNotes" placeholder="Tell us about your applications, infrastructure, target timeline, or compliance goals..."></textarea>
+            </div>
+            <div class="form-error" id="contactError" role="alert"></div>
+            <button class="cta-secured" type="submit" style="width:100%">
+              <span>Request Consultation</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="form-success" id="contactSuccess" aria-live="polite">
+            <h4>Request received</h4>
+            <p id="contactSuccessText">Thank you. Your inquiry has been logged and a draft scope is ready in the Proposal Portal.</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn-outline-cyber" id="viewInPortalBtn" type="button">View in Proposal Portal</button>
+              <button class="btn-outline-cyber" id="resetContactBtn" type="button">Send another inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <span>© 2026 Vajra Cybertech. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <button type="button" id="footerPortalBtn">Proposal Portal</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Existing Proposal Portal Workspace -->
+<div class="app" id="vajraWorkspace" hidden>
 <main class="main">
 <header class="topbar">
  <div class="brand"><span class="brand-mark">V</span><span>VAJRA</span></div>
  <nav class="nav top-nav" aria-label="Main navigation">
-  <button class="active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
-  <button data-page="proposals"><span class="ico">▤</span> Proposals</button>
-  <button data-page="builder"><span class="ico">✎</span> Proposal builder</button>
-  <button data-page="client"><span class="ico">↗</span> Client preview</button>
-  <button data-page="settings"><span class="ico">⚙</span> Settings</button>
+  <button class="active" data-page="dashboard">Overview</button>
+  <button data-page="proposals">Proposals</button>
+  <button data-page="builder">Proposal builder</button>
+  <button data-page="client">Client preview</button>
+  <button data-page="settings">Settings</button>
  </nav>
- <div class="top-actions"><span class="saved-indicator">● &nbsp;All changes saved</span><button class="circle" aria-label="Notifications">♧</button><div class="avatar">FA</div></div>
+ <div class="top-actions">
+   <button class="btn secondary" id="backToLandingBtn" type="button">← Back to site</button>
+ </div>
  <span id="crumb" hidden>Overview</span>
 </header>
 <div class="content">
 <section class="page active" id="dashboard">
-  <div class="welcome"><div><div class="eyebrow">SECURITY OPERATIONS · CLIENT ENGAGEMENTS</div><h1>Security proposals, under control.</h1><p class="sub">Monitor assessments, engagements, and client decisions from one secure workspace.</p></div><button class="btn primary" data-go="builder">＋ &nbsp; Create proposal</button></div>
+  <div class="welcome"><div><div class="eyebrow">Security Operations · Client Engagements</div><h1>Security proposals, under control.</h1><p class="sub">Monitor assessments, engagements, and client decisions from one secure workspace.</p></div><button class="btn primary" data-go="builder">+ Create proposal</button></div>
   <div class="stats">
-    <div class="stat"><div class="stat-top">Total proposals <span class="stat-icon">▤</span></div><strong id="totalCount">0</strong><span class="sub">Created by the admin</span></div>
-    <div class="stat"><div class="stat-top">Awaiting response <span class="stat-icon">◷</span></div><strong id="pendingCount">0</strong><span class="sub">Across active clients</span></div>
-    <div class="stat"><div class="stat-top">Approved value <span class="stat-icon">↗</span></div><strong id="approvedValue">₹0</strong><span class="sub">From approved proposals</span></div>
-    <div class="stat"><div class="stat-top">Approval rate <span class="stat-icon">✓</span></div><strong id="approvalRate">0%</strong><span class="sub">Based on saved proposals</span></div>
+    <div class="stat"><div class="stat-top">Total proposals</div><strong id="totalCount">0</strong><span class="sub">Saved in workspace</span></div>
+    <div class="stat"><div class="stat-top">Awaiting response</div><strong id="pendingCount">0</strong><span class="sub">Across active clients</span></div>
+    <div class="stat"><div class="stat-top">Approved value</div><strong id="approvedValue">₹0</strong><span class="sub">From approved proposals</span></div>
+    <div class="stat"><div class="stat-top">Approval rate</div><strong id="approvalRate">0%</strong><span class="sub">Based on saved proposals</span></div>
   </div>
   <div class="panel"><div class="panel-head"><div><h2>Recent proposals</h2><p>Track activity and keep projects moving</p></div><div class="filters"><input id="search" placeholder="Search proposals…" /><select id="statusFilter"><option value="">All statuses</option><option>Sent</option><option>Draft</option><option>Approved</option><option>In review</option></select></div></div>
   <div class="table-wrap"><table><thead><tr><th>Proposal</th><th>Client</th><th>Value</th><th>Last updated</th><th>Status</th><th></th></tr></thead><tbody id="proposalRows"></tbody></table></div></div>
 </section>
-<section class="page" id="proposals"><div class="welcome"><div><div class="eyebrow">Your workspace</div><h1>All proposals</h1><p class="sub">A single view of every opportunity and client conversation.</p></div><button class="btn primary" data-go="builder">＋ Create proposal</button></div><div class="panel"><div class="panel-head"><h2>Proposal library</h2><div class="filters"><input id="search2" placeholder="Search proposals…" /></div></div><div class="table-wrap"><table><thead><tr><th>Proposal</th><th>Client</th><th>Value</th><th>Last updated</th><th>Status</th><th></th></tr></thead><tbody id="proposalRows2"></tbody></table></div></div></section>
-<section class="page" id="builder"><div class="welcome"><div><div class="eyebrow">Create something great</div><h1>Proposal builder</h1><p class="sub">Shape your next client partnership with a clear, compelling proposal.</p></div><button class="btn secondary" data-go="dashboard">← Back to overview</button></div>
+<section class="page" id="proposals"><div class="welcome"><div><div class="eyebrow">Workspace Library</div><h1>All proposals</h1><p class="sub">A single view of every opportunity and client conversation.</p></div><button class="btn primary" data-go="builder">+ Create proposal</button></div><div class="panel"><div class="panel-head"><h2>Proposal library</h2><div class="filters"><input id="search2" placeholder="Search proposals…" /></div></div><div class="table-wrap"><table><thead><tr><th>Proposal</th><th>Client</th><th>Value</th><th>Last updated</th><th>Status</th><th></th></tr></thead><tbody id="proposalRows2"></tbody></table></div></div></section>
+<section class="page" id="builder"><div class="welcome"><div><div class="eyebrow">Create Proposal</div><h1>Proposal builder</h1><p class="sub">Shape your next client partnership with a clear, compelling proposal.</p></div><button class="btn secondary" data-go="dashboard">← Back to overview</button></div>
 <div class="form-grid"><div class="panel form-card"><h2>Proposal details</h2><p class="hint">Start with the essentials. You can refine the details before sharing.</p>
-<div class="field"><label>START FROM A TEMPLATE (OPTIONAL)</label><select id="templateSelect"><option value="">Blank proposal — start from scratch</option><option value="cybersecurity">Cybersecurity services</option><option value="web-development">Web development services</option></select><p class="hint" style="margin:6px 0 0">Choosing a template fills in a suggested title, overview, timeline, and deliverables. You can edit everything before saving.</p></div>
-<div class="field"><label>PROPOSAL TITLE</label><input id="titleInput" value="" /></div><div class="two"><div class="field"><label>CLIENT NAME</label><input id="clientInput" value="" /></div><div class="field"><label>CLIENT EMAIL</label><input id="emailInput" type="email" placeholder="client@company.com" /></div></div>
-<div class="field"><label>PROJECT OVERVIEW</label><textarea id="overviewInput" placeholder="Add the project overview when creating a proposal"></textarea></div><div class="two"><div class="field"><label>PROJECT INVESTMENT</label><div class="two"><input id="priceInput" type="number" value="" min="0" /><select id="currencyInput"><option value="INR" selected>INR — Indian Rupee (₹)</option></select></div></div><div class="field"><label>ESTIMATED TIMELINE</label><input id="timelineInput" value="" /></div><div class="field"><label>APPROVAL DEADLINE</label><input id="validUntilInput" type="date" /></div><div class="field"><label>VERSION NOTES (OPTIONAL)</label><input id="versionNoteInput" placeholder="e.g. Updated scope and revised delivery timeline" /></div><div class="field"><label>PROPOSAL STATUS</label><select id="statusInput"><option>Draft</option><option>Sent</option><option>In review</option><option>Approved</option></select></div></div>
-<div class="field"><label>KEY DELIVERABLES</label><textarea id="deliverablesInput" placeholder="Add deliverables, one per line"></textarea></div>
-<button class="btn primary" id="saveProposal">Save proposal</button> <button class="btn secondary" id="previewProposal">Preview for client →</button> <button class="btn secondary" id="deleteProposal" style="display:none;color:#b42318">Delete</button><div class="share-result" id="shareResult"></div><div id="activityPanel" class="share-result" style="display:none;background:#f7f9fc;margin-top:10px"></div>
+<div class="field"><label>Start from a template (optional)</label><select id="templateSelect"><option value="">Blank proposal — start from scratch</option><option value="cybersecurity">Cybersecurity services</option><option value="web-development">Web development services</option></select></div>
+<div class="field"><label>Proposal title</label><input id="titleInput" value="" /></div><div class="two"><div class="field"><label>Client name</label><input id="clientInput" value="" /></div><div class="field"><label>Client email</label><input id="emailInput" type="email" placeholder="client@company.com" /></div></div>
+<div class="field"><label>Project overview</label><textarea id="overviewInput" placeholder="Add the project overview when creating a proposal"></textarea></div><div class="two"><div class="field"><label>Project investment</label><div class="two"><input id="priceInput" type="number" value="" min="0" /><select id="currencyInput"><option value="INR" selected>INR (₹)</option></select></div></div><div class="field"><label>Estimated timeline</label><input id="timelineInput" value="" /></div><div class="field"><label>Approval deadline</label><input id="validUntilInput" type="date" /></div><div class="field"><label>Version notes (optional)</label><input id="versionNoteInput" placeholder="e.g. Updated scope and revised delivery timeline" /></div><div class="field"><label>Proposal status</label><select id="statusInput"><option>Draft</option><option>Sent</option><option>In review</option><option>Approved</option></select></div></div>
+<div class="field"><label>Key deliverables</label><textarea id="deliverablesInput" placeholder="Add deliverables, one per line"></textarea></div>
+<button class="btn primary" id="saveProposal">Save proposal</button> <button class="btn secondary" id="previewProposal">Preview for client →</button> <button class="btn secondary" id="deleteProposal" style="display:none;color:#fda4af">Delete</button><div class="share-result" id="shareResult"></div><div id="activityPanel" class="share-result" style="display:none;margin-top:10px"></div>
 </div>
-<div class="preview"><div class="eyebrow">VAJRA / CLIENT PROPOSAL</div><h2 id="prevTitle">Your proposal title</h2><p>Proactive defense. Measurable resilience. Clear next steps.</p><div class="preview-line"></div><div style="font-size:10px;color:#a9c4ed;letter-spacing:1px">PREPARED FOR</div><div id="prevClient" style="font-weight:700;margin-top:4px">Client name</div><div class="preview-price" id="prevPrice">—</div><div style="font-size:11px;color:#c2d2f1">Estimated investment · <span id="prevTimeline">—</span></div><div class="preview-meta">VAJRA &nbsp;·&nbsp; CONFIDENTIAL</div></div></div>
+<div class="preview"><div class="eyebrow">Vajra / Client Proposal</div><h2 id="prevTitle">Your proposal title</h2><p>Proactive defense. Measurable resilience. Clear next steps.</p><div class="preview-line"></div><div style="font-size:0.75rem;color:var(--text-dim);letter-spacing:0.08em">PREPARED FOR</div><div id="prevClient" style="font-weight:700;margin-top:4px">Client name</div><div class="preview-price" id="prevPrice">—</div><div style="font-size:0.85rem;color:var(--text-muted)">Estimated investment · <span id="prevTimeline">—</span></div><div class="preview-meta">VAJRA CYBERTECH · CONFIDENTIAL</div></div></div>
 </section>
-<section class="page" id="client"><div class="welcome"><div><div class="eyebrow">Shareable client experience</div><h1>Client preview</h1><p class="sub">This is how your proposal will appear when a client opens their link.</p></div><button class="btn secondary" data-go="builder">✎ Edit proposal</button></div>
-<div class="client-shell"><div class="client-hero"><div class="eyebrow">VAJRA &nbsp; / &nbsp; PROPOSAL</div><h2 id="clientTitle">Proposal title</h2><p>Prepared for <b id="clientName">Client name</b></p></div><div class="client-body"><section id="clientStatusPanel" aria-live="polite" style="border:1px solid #525c66;border-radius:10px;padding:14px 16px;margin-bottom:22px"><div class="eyebrow">PROPOSAL STATUS</div><strong id="clientStatus" style="display:block;margin-top:5px">Awaiting your review</strong><p id="clientResponseAt" style="margin:4px 0 0;font-size:12px"></p><p id="clientResponseNote" style="margin:6px 0 0;font-size:13px;white-space:pre-wrap"></p></section><div class="client-tools" style="display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px"><button class="btn secondary" id="downloadPdf" type="button">↓ Download PDF</button><button class="btn secondary" id="downloadCsv" type="button">↓ Download CSV</button></div><div class="two" style="margin-bottom:18px"><div><h3>Approval deadline</h3><p id="clientExpiry" style="font-weight:700">—</p></div><div><h3>Current version</h3><p id="clientVersion" style="font-weight:700">V1</p></div></div><div class="eyebrow">SECURITY ENGAGEMENT OVERVIEW</div><p id="clientOverview"></p><div class="two"><div><h3>Project investment</h3><h2 id="clientPrice" style="font-size:27px;margin:0">—</h2></div><div><h3>Estimated timeline</h3><p id="clientTimeline">—</p></div></div><h3>Proposal version history</h3><div id="clientVersions" class="version-list" style="margin:10px 0 24px"></div><h3>Client feedback & change requests</h3><div id="clientActivity" class="version-list" style="margin:10px 0 24px"></div><h3>Key deliverables</h3><ul id="clientDeliverables" style="color:#68758c;font-size:13px;line-height:2"></ul><div style="border-top:1px solid #e8edf5;margin-top:25px;padding-top:20px"><h3>Ready to move forward?</h3><p>Review the proposal and let us know how you'd like to proceed.</p><div class="client-actions"><button class="btn primary" id="approve">✓ Approve proposal</button><button class="btn secondary" id="requestChanges">Request changes</button></div><div id="clientFeedback" style="display:none;margin-top:18px"><div class="field"><label>YOUR MESSAGE</label><textarea id="feedbackText" placeholder="Share your feedback or questions…"></textarea></div><button class="btn primary" id="sendFeedback">Send feedback</button></div></div></div></div></section>
-<section class="page" id="settings"><div class="welcome"><div><div class="eyebrow">Security workspace preferences</div><h1>Settings</h1><p class="sub">Configure your security consultancy workspace and proposal defaults.</p></div></div><div class="panel form-card" style="max-width:650px"><h2>Workspace profile</h2><p class="hint">These details appear in your proposal workspace.</p><div class="field"><label>WORKSPACE NAME</label><input value="Vajra" /></div><div class="field"><label>DEFAULT CURRENCY</label><select><option selected>INR — Indian Rupee (₹)</option></select></div><div class="field"><label>BRAND ACCENT</label><select><option>Cyber lime</option><option>Signal cyan</option></select></div><button class="btn primary" id="saveSettings">Save preferences</button></div></section>
+<section class="page" id="client"><div class="welcome"><div><div class="eyebrow">Shareable Client Experience</div><h1>Client preview</h1><p class="sub">This is how your proposal will appear when a client opens their link.</p></div><button class="btn secondary" data-go="builder">Edit proposal</button></div>
+<div class="client-shell"><div class="client-hero"><div class="eyebrow">Vajra Cybertech / Proposal</div><h2 id="clientTitle">Proposal title</h2><p>Prepared for <b id="clientName">Client name</b></p></div><div class="client-body"><section id="clientStatusPanel" aria-live="polite" style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:22px"><div class="eyebrow">Proposal Status</div><strong id="clientStatus" style="display:block;margin-top:5px">Awaiting your review</strong><p id="clientResponseAt" style="margin:4px 0 0;font-size:0.82rem"></p><p id="clientResponseNote" style="margin:6px 0 0;font-size:0.88rem;white-space:pre-wrap"></p></section><div class="client-tools" style="display:flex;gap:9px;flex-wrap:wrap;margin:0 0 22px"><button class="btn secondary" id="downloadPdf" type="button">Download PDF</button><button class="btn secondary" id="downloadCsv" type="button">Download CSV</button></div><div class="two" style="margin-bottom:18px"><div><h3>Approval deadline</h3><p id="clientExpiry" style="font-weight:700">—</p></div><div><h3>Current version</h3><p id="clientVersion" style="font-weight:700">V1</p></div></div><div class="eyebrow">Security Engagement Overview</div><p id="clientOverview"></p><div class="two"><div><h3>Project investment</h3><h2 id="clientPrice" style="font-size:1.7rem;margin:0">—</h2></div><div><h3>Estimated timeline</h3><p id="clientTimeline">—</p></div></div><h3>Proposal version history</h3><div id="clientVersions" class="version-list" style="margin:10px 0 24px"></div><h3>Client feedback &amp; change requests</h3><div id="clientActivity" class="version-list" style="margin:10px 0 24px"></div><h3>Key deliverables</h3><ul id="clientDeliverables" style="color:var(--text-muted);font-size:0.9rem;line-height:2"></ul><div style="border-top:1px solid var(--border);margin-top:25px;padding-top:20px"><h3>Ready to move forward?</h3><p>Review the proposal and let us know how you'd like to proceed.</p><div class="client-actions"><button class="btn primary" id="approve">Approve proposal</button><button class="btn secondary" id="requestChanges">Request changes</button></div><div id="clientFeedback" style="display:none;margin-top:18px"><div class="field"><label>Your message</label><textarea id="feedbackText" placeholder="Share your feedback or questions…"></textarea></div><button class="btn primary" id="sendFeedback">Send feedback</button></div></div></div></div></section>
+<section class="page" id="settings"><div class="welcome"><div><div class="eyebrow">Workspace Preferences</div><h1>Settings</h1><p class="sub">Configure your security consultancy workspace and proposal defaults.</p></div></div><div class="panel form-card" style="max-width:650px"><h2>Workspace profile</h2><p class="hint">These details appear in your proposal workspace.</p><div class="field"><label>Workspace name</label><input value="Vajra Cybertech" /></div><div class="field"><label>Default currency</label><select><option selected>INR — Indian Rupee (₹)</option></select></div><button class="btn primary" id="saveSettings">Save preferences</button></div></section>
 </div></main></div><div class="toast" id="toast"></div>
-<script>(()=>{const opening=document.getElementById("vajraOpening");const enter=document.getElementById("enterVajra");const isShared=new URLSearchParams(location.search).has("share");if(isShared&&opening)opening.hidden=true;if(enter&&opening){enter.addEventListener("click",(event)=>{event.preventDefault();opening.hidden=true;opening.setAttribute("aria-hidden","true");});}})();</script>
-<script src="/app.js"></script></body></html>
+<script src="/app.js"></script>
+</body>
+</html>

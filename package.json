@@ -6,7 +6,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check public/app.js && node --check app.js"
   },
   "engines": {
     "node": ">=20"

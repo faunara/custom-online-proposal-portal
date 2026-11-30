@@ -6,13 +6,236 @@ require('dotenv').config();
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
-  max: 1,
-  idleTimeoutMillis: 10000,
-  connectionTimeoutMillis: 10000
-});
+
+function createMockPool() {
+  console.warn('[AI Studio] DATABASE_URL not set — using in-memory PostgreSQL mock (data resets on restart)');
+  let nextId = 1;
+  const proposals = [];
+  const versions = [];
+  const activities = [];
+
+  const todayIso = () => new Date().toISOString().slice(0, 10);
+  const plus14Iso = () => {
+    const d = new Date();
+    d.setDate(d.getDate() + 14);
+    return d.toISOString().slice(0, 10);
+  };
+
+  async function query(sql, params = []) {
+    const q = sql.replace(/\s+/g, ' ').trim();
+    if (/^(BEGIN|COMMIT|ROLLBACK)$/i.test(q)) return { rows: [], rowCount: 0 };
+    if (/^SELECT 1$/i.test(q)) return { rows: [{ '?column?': 1 }], rowCount: 1 };
+
+    if (/^SELECT \* FROM proposals ORDER BY updated_at DESC$/i.test(q)) {
+      const rows = [...proposals].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (/^INSERT INTO proposals /i.test(q)) {
+      const now = new Date().toISOString();
+      const row = {
+        id: nextId++,
+        title: params[0],
+        client_name: params[1],
+        client_email: params[2],
+        overview: params[3],
+        amount: params[4],
+        currency: params[5],
+        timeline: params[6],
+        deliverables: params[7],
+        status: params[8],
+        share_token: params[9],
+        valid_until: params[10] || plus14Iso(),
+        version_number: 1,
+        created_at: now,
+        updated_at: now
+      };
+      proposals.push(row);
+      return { rows: [row], rowCount: 1 };
+    }
+
+    if (/^INSERT INTO proposal_versions /i.test(q)) {
+      const hasFour = params.length >= 4;
+      const rawSnapshot = hasFour ? params[2] : params[1];
+      const snapshot = typeof rawSnapshot === 'string' ? JSON.parse(rawSnapshot) : rawSnapshot;
+      const v = {
+        proposal_id: Number(params[0]),
+        version_number: hasFour ? Number(params[1]) : 1,
+        snapshot,
+        change_note: hasFour ? params[3] : params[2],
+        created_at: new Date().toISOString()
+      };
+      versions.push(v);
+      return { rows: [v], rowCount: 1 };
+    }
+
+    if (/^SELECT \* FROM proposals WHERE id=\$1/i.test(q)) {
+      const found = proposals.filter(p => String(p.id) === String(params[0]));
+      return { rows: found, rowCount: found.length };
+    }
+
+    if (/^UPDATE proposals SET title=\$1/i.test(q)) {
+      const idx = proposals.findIndex(p => String(p.id) === String(params[10]));
+      if (idx < 0) return { rows: [], rowCount: 0 };
+      const cur = proposals[idx];
+      const updated = {
+        ...cur,
+        title: params[0],
+        client_name: params[1],
+        client_email: params[2],
+        overview: params[3],
+        amount: params[4],
+        currency: params[5],
+        timeline: params[6],
+        deliverables: params[7],
+        status: params[8] || cur.status,
+        valid_until: params[9] || cur.valid_until,
+        version_number: (cur.version_number || 1) + 1,
+        updated_at: new Date().toISOString()
+      };
+      proposals[idx] = updated;
+      return { rows: [updated], rowCount: 1 };
+    }
+
+    if (/^DELETE FROM proposals WHERE id=\$1/i.test(q)) {
+      const idx = proposals.findIndex(p => String(p.id) === String(params[0]));
+      if (idx < 0) return { rows: [], rowCount: 0 };
+      const [removed] = proposals.splice(idx, 1);
+      for (let i = versions.length - 1; i >= 0; i--) {
+        if (String(versions[i].proposal_id) === String(removed.id)) versions.splice(i, 1);
+      }
+      for (let i = activities.length - 1; i >= 0; i--) {
+        if (String(activities[i].proposal_id) === String(removed.id)) activities.splice(i, 1);
+      }
+      return { rows: [{ id: removed.id }], rowCount: 1 };
+    }
+
+    if (/FROM proposals p WHERE p\.share_token=\$1/i.test(q)) {
+      const p = proposals.find(x => x.share_token === params[0]);
+      if (!p) return { rows: [], rowCount: 0 };
+      const pActs = activities
+        .filter(a => String(a.proposal_id) === String(p.id))
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      const latest = pActs[0];
+      return {
+        rows: [{
+          ...p,
+          latest_action: latest ? latest.action : null,
+          latest_comment: latest ? latest.comment : '',
+          latest_response_at: latest ? latest.created_at : null
+        }],
+        rowCount: 1
+      };
+    }
+
+    if (/FROM proposal_versions WHERE proposal_id=\$1/i.test(q)) {
+      const rows = versions
+        .filter(v => String(v.proposal_id) === String(params[0]))
+        .sort((a, b) => b.version_number - a.version_number)
+        .map(v => {
+          const { share_token, ...safeSnapshot } = v.snapshot || {};
+          return {
+            version_number: v.version_number,
+            snapshot: safeSnapshot,
+            change_note: v.change_note,
+            created_at: v.created_at
+          };
+        });
+      return { rows, rowCount: rows.length };
+    }
+
+    if (/SELECT action, comment, created_at FROM proposal_activity WHERE proposal_id=\$1/i.test(q)) {
+      const rows = activities
+        .filter(a => String(a.proposal_id) === String(params[0]))
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+        .map(({ action, comment, created_at }) => ({ action, comment, created_at }));
+      return { rows, rowCount: rows.length };
+    }
+
+    if (/SELECT id,status FROM proposals WHERE share_token=\$1/i.test(q)) {
+      const p = proposals.find(x => x.share_token === params[0]);
+      return p ? { rows: [{ id: p.id, status: p.status }], rowCount: 1 } : { rows: [], rowCount: 0 };
+    }
+
+    if (/SELECT valid_until, valid_until < CURRENT_DATE AS expired FROM proposals WHERE id=\$1/i.test(q)) {
+      const p = proposals.find(x => String(x.id) === String(params[0]));
+      if (!p) return { rows: [], rowCount: 0 };
+      const validUntil = p.valid_until ? String(p.valid_until).slice(0, 10) : null;
+      return { rows: [{ valid_until: validUntil, expired: validUntil ? validUntil < todayIso() : false }], rowCount: 1 };
+    }
+
+    if (/^UPDATE proposals SET status=\$1, updated_at=NOW\(\) WHERE id=\$2$/i.test(q)) {
+      const p = proposals.find(x => String(x.id) === String(params[1]));
+      if (!p) return { rows: [], rowCount: 0 };
+      p.status = params[0];
+      p.updated_at = new Date().toISOString();
+      return { rows: [], rowCount: 1 };
+    }
+
+    if (/^INSERT INTO proposal_activity /i.test(q)) {
+      const act = {
+        proposal_id: Number(params[0]),
+        action: params[1],
+        comment: params[2],
+        created_at: new Date().toISOString()
+      };
+      activities.push(act);
+      return { rows: [act], rowCount: 1 };
+    }
+
+    if (/SELECT updated_at FROM proposals WHERE id=\$1/i.test(q)) {
+      const p = proposals.find(x => String(x.id) === String(params[0]));
+      return p ? { rows: [{ updated_at: p.updated_at }], rowCount: 1 } : { rows: [], rowCount: 0 };
+    }
+
+    if (/SELECT created_at FROM proposal_activity WHERE proposal_id=\$1/i.test(q)) {
+      const rows = activities
+        .filter(a => String(a.proposal_id) === String(params[0]))
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      return rows[0] ? { rows: [{ created_at: rows[0].created_at }], rowCount: 1 } : { rows: [], rowCount: 0 };
+    }
+
+    if (/SELECT id FROM proposals WHERE share_token=\$1/i.test(q)) {
+      const p = proposals.find(x => x.share_token === params[0]);
+      return p ? { rows: [{ id: p.id }], rowCount: 1 } : { rows: [], rowCount: 0 };
+    }
+
+    return { rows: [], rowCount: 0 };
+  }
+
+  return {
+    query,
+    connect: async () => ({ query, release: () => {} })
+  };
+}
+
+const dbUrl = (process.env.DATABASE_URL || '').trim();
+const isPlaceholderUrl = !dbUrl || /PROJECT_REF|DB_PASSWORD|@HOST[:/]/i.test(dbUrl);
+
+let activePool = isPlaceholderUrl ? createMockPool() : null;
+const poolReady = (async () => {
+  if (activePool) return activePool;
+  try {
+    const pgPool = new Pool({
+      connectionString: dbUrl,
+      ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false },
+      max: 1,
+      idleTimeoutMillis: 10000,
+      connectionTimeoutMillis: 3000
+    });
+    await pgPool.query('SELECT 1 FROM proposals LIMIT 1');
+    activePool = pgPool;
+  } catch (err) {
+    console.warn('[AI Studio] PostgreSQL unreachable (' + err.message + ') — falling back to in-memory mock');
+    activePool = createMockPool();
+  }
+  return activePool;
+})();
+
+const pool = {
+  query: async (...args) => (await poolReady).query(...args),
+  connect: async () => (await poolReady).connect()
+};
 
 app.use(express.json({ limit: '1mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
@@ -40,7 +263,7 @@ function validateProposal(b) {
   if (!Number.isFinite(amount) || amount < 0 || amount > 9999999999) return 'Enter a valid non-negative amount.';
   if (b.currency && !/^[A-Z]{3}$/.test(b.currency)) return 'Currency must be a three-letter code.';
   if (b.deliverables !== undefined && (!Array.isArray(b.deliverables) || b.deliverables.length > 100)) return 'Deliverables must be a list of up to 100 items.';
-  if (b.valid_until && !/^\\d{4}-\\d{2}-\\d{2}$/.test(b.valid_until)) return 'Enter a valid proposal expiry date.';
+  if (b.valid_until && !/^\d{4}-\d{2}-\d{2}$/.test(b.valid_until)) return 'Enter a valid proposal expiry date.';
   return null;
 }
 function proposalValues(b) {
@@ -172,5 +395,5 @@ app.get('/api/proposals/:id/activity', async (req, res) => {
 });
 
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
-if (require.main === module) app.listen(port, () => console.log('Northstar portal listening on port ' + port));
+if (require.main === module) app.listen(port, '0.0.0.0', () => console.log('Northstar portal listening on port ' + port));
 module.exports = app;
