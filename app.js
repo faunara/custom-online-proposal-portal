@@ -32,9 +32,33 @@ function statusClass(s) {
 }
 
 /* ================= LANDING PAGE INTERACTIONS ================= */
+function dismissSplash() {
+  const splash = $('vajraSplash');
+  const landing = $('vajraLanding');
+  if (landing) landing.hidden = false;
+  window.scrollTo(0, 0);
+  if (!splash || splash.hidden) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    splash.hidden = true;
+    return;
+  }
+  splash.classList.add('is-leaving');
+  setTimeout(() => {
+    splash.hidden = true;
+    splash.classList.remove('is-leaving');
+  }, 220);
+}
+
+if ($('splashGetSecured')) {
+  $('splashGetSecured').addEventListener('click', dismissSplash);
+}
+
 function enterWorkspace(page = 'dashboard') {
+  const splash = $('vajraSplash');
   const landing = $('vajraLanding');
   const workspace = $('vajraWorkspace');
+  if (splash) splash.hidden = true;
   if (landing) landing.hidden = true;
   if (workspace) workspace.hidden = false;
   syncPreview();
@@ -435,6 +459,8 @@ function downloadCsv(p, versions) {
 
 async function loadPublic(token) {
   activeShareToken = token;
+  const splash = $('vajraSplash');
+  if (splash) splash.hidden = true;
   const landing = $('vajraLanding');
   if (landing) landing.hidden = true;
   const workspace = $('vajraWorkspace');
