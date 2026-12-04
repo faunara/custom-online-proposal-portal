@@ -51,7 +51,7 @@ function dismissSplash() {
 }
 
 if ($('splashGetSecured')) {
-  $('splashGetSecured').addEventListener('click', dismissSplash);
+  $('splashGetSecured').addEventListener('click', () => enterWorkspace('dashboard'));
 }
 
 function enterWorkspace(page = 'dashboard') {
