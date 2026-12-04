@@ -76,15 +76,15 @@ a{color:inherit;text-decoration:none}
   display:flex;
   align-items:center;
   justify-content:center;
-  width:100%;
+  width:min(100%, 780px);
+  flex:0 0 auto;
 }
 .splash-image{
   display:block;
-  max-width:min(94vw, 1140px);
-  max-height:calc(100vh - 140px);
-  max-height:calc(100dvh - 140px);
-  width:auto;
+  width:100%;
+  max-width:780px;
   height:auto;
+  max-height:none;
   object-fit:contain;
   margin:0 auto;
 }
@@ -839,7 +839,7 @@ td small{color:var(--text-dim);font-size:0.78rem}
   <div class="splash-media">
     <img
       class="splash-image"
-      src="/assets/aistudio/WhatsApp_Image_2026-11-24_at_3.19.29_PM_a1510f73.jpeg"
+      src="https://i.ibb.co/8LtyrqtW/Whats-App-Image-2026-11-24-at-3-19-29-PM.jpg"
       alt="Vajra Cybertech — Secure, Analyse, Innovate — VAPT, Web Development, Cybersecurity Consulting, and Application Security"
       referrerpolicy="no-referrer"
       onerror="this.parentElement.classList.add('img-failed')"
@@ -850,7 +850,7 @@ td small{color:var(--text-dim);font-size:0.78rem}
     </div>
   </div>
   <button type="button" class="cta-secured" id="splashGetSecured">
-    <span>GET SECURED</span>
+    <span>Enter workspace</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="5" y1="12" x2="19" y2="12"/>
       <polyline points="12 5 19 12 12 19"/>
